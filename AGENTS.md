@@ -62,4 +62,9 @@ scripts/            # Asset download scripts
 - After editing `AGENTS.md`, run `bash scripts/sync-agent-rules.sh` to regenerate platform-specific instruction files.
 - After editing `.claude/skills/clone-website/SKILL.md`, run `node scripts/sync-skills.mjs` to regenerate the skill for all platforms.
 
+## Cursor Cloud specific instructions
+- This repo requires Node.js 24+ (`.nvmrc` = `24`, `package.json` `engines.node >= 24`). Node 24 is installed via `nvm` and set as the default alias, so login shells (`bash -l`, tmux windows) automatically use it. The base VM also has a `/exec-daemon/node` (v22) that can shadow `node` in some non-login shells; if `node -v` shows v22, run `nvm use 24` (or use a login shell) before running npm scripts.
+- Standard commands live in `package.json` and the README: `npm run dev` (dev server on port 3000), `npm run build`, `npm run lint`, `npm run typecheck`, `npm run check` (lint + typecheck + build). No env vars, database, or external services are required.
+- The app is a scaffold: `src/app/page.tsx` renders a placeholder until `/clone-website` is run. Verifying the environment = dev server responds 200 on `http://localhost:3000` and Next.js Fast Refresh reflects edits live.
+
 @docs/research/INSPECTION_GUIDE.md
